@@ -345,7 +345,6 @@ export default function App() {
               price="$20"
               description="Per skater"
               features={[
-                "Limited openings per session",
                 "Rental Skates & Helmets Available!",
                 "Casual practice only — please save scrimmages for our Open-Hockey sessions.",
               ]}
