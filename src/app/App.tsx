@@ -169,6 +169,11 @@ export default function App() {
                   private lesson ice time, please contact us for more
                   information.
                 </p>
+
+                <p className="font-bold text-white">
+                  NOTE: We do not provide pucks for Stick &amp; Puck, please bring
+                  your own pucks.
+                </p>
               </div>
             </div>
 
