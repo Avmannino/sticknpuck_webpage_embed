@@ -1,9 +1,111 @@
-/* src/index.css */
-@import "tailwindcss";
+/* =========================================
+   TAILWIND AND THEME
+   ========================================= */
 
-/* optional: you can keep your own globals here if you want */
-html,
-body {
+@import "./styles/tailwind.css";
+
+/* =========================================
+   GLOBAL STYLES
+   ========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+
   margin: 0;
   padding: 0;
+
+  scroll-behavior: smooth;
+
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   WIX AUTO-HEIGHT SUPPORT
+   ========================================= */
+
+html.wix-auto-height,
+html.wix-auto-height body,
+html.wix-auto-height #root {
+  width: 100%;
+  min-width: 0;
+
+  height: auto;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+/*
+  Prevent horizontal overflow without
+  interfering with vertical content sizing.
+*/
+
+html.wix-auto-height,
+html.wix-auto-height body {
+  overflow-x: clip;
+}
+
+/*
+  Remove any default Vite root layout
+  restrictions while embedded in Wix.
+*/
+
+html.wix-auto-height #root {
+  display: flow-root;
+
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+
+  height: auto;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   OUTERMOST REACT CONTAINER
+   ========================================= */
+
+/*
+  Override the min-h-screen class on the
+  outermost container in App.tsx.
+
+  The page can now grow and shrink according
+  to its actual content instead of being
+  tied to the current iframe viewport height.
+
+  This does not affect standalone viewing.
+*/
+
+html.wix-auto-height #root > .min-h-screen {
+  width: 100%;
+  min-width: 0;
+
+  height: auto;
+  min-height: 0;
 }
