@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { fetchCalendarEvents, CalendarEvent } from "@/services/googleCalendar";
 
 type ScheduleItem = {
+  title: string;
   day: string;
   date: string;
   start: string;
@@ -73,6 +74,7 @@ export function ScheduleTable() {
 
         // Only keep the fields you want displayed
         const mapped: ScheduleItem[] = events.map((e) => ({
+          title: e.summary?.trim() || "Stick & Puck",
           day: e.day,
           date: e.date,
           start: e.start,
@@ -113,6 +115,9 @@ export function ScheduleTable() {
         <table className="w-full border-collapse">
           <thead>
             <tr className="bg-gray-700">
+              <th className="hidden sm:table-cell text-left p-2 sm:p-3 text-xs sm:text-sm text-gray-200 border-b border-gray-600">
+                Program
+              </th>
               <th className="text-left p-2 sm:p-3 text-xs sm:text-sm text-gray-200 border-b border-gray-600">
                 Day
               </th>
@@ -131,27 +136,38 @@ export function ScheduleTable() {
           <tbody>
             {scheduleData.length > 0 ? (
               scheduleData.map((item, index) => (
-                <tr
-                  key={index}
-                  className="border-b border-gray-700 hover:bg-gray-700"
-                >
-                  <td className="p-2 sm:p-3 text-xs sm:text-sm text-white">
-                    {item.day}
-                  </td>
-                  <td className="p-2 sm:p-3 text-xs sm:text-sm text-gray-300">
-                    {formatLongOrdinalDate(item.date)}
-                  </td>
-                  <td className="p-2 sm:p-3 text-xs sm:text-sm text-gray-300">
-                    {item.start}
-                  </td>
-                  <td className="p-2 sm:p-3 text-xs sm:text-sm text-gray-300">
-                    {item.end}
-                  </td>
-                </tr>
+                <Fragment key={index}>
+                  {/* Mobile: title gets its own row so the columns don't get squeezed */}
+                  <tr className="sm:hidden">
+                    <td
+                      colSpan={4}
+                      className="px-2 pt-3 text-sm font-semibold text-white"
+                    >
+                      {item.title}
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-700 sm:hover:bg-gray-700">
+                    <td className="hidden sm:table-cell p-3 text-sm font-semibold text-white">
+                      {item.title}
+                    </td>
+                    <td className="p-2 sm:p-3 text-xs sm:text-sm text-white">
+                      {item.day}
+                    </td>
+                    <td className="p-2 sm:p-3 text-xs sm:text-sm text-gray-300">
+                      {formatLongOrdinalDate(item.date)}
+                    </td>
+                    <td className="p-2 sm:p-3 text-xs sm:text-sm text-gray-300">
+                      {item.start}
+                    </td>
+                    <td className="p-2 sm:p-3 text-xs sm:text-sm text-gray-300">
+                      {item.end}
+                    </td>
+                  </tr>
+                </Fragment>
               ))
             ) : (
               <tr>
-                <td colSpan={4} className="p-4 text-center text-gray-400">
+                <td colSpan={5} className="p-4 text-center text-gray-400">
                   No events scheduled
                 </td>
               </tr>
